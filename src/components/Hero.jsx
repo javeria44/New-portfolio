@@ -1,9 +1,7 @@
-
-// import { Suspense } from 'react'
 import { motion } from 'framer-motion'
-// import Hero3D from './Hero3D.jsx'
+import { SiGithub } from 'react-icons/si'
 import { profile } from '../data/content.js'
-import profileImg from "../assets/images/portfolio.jpg";
+import profileImg from '../assets/images/portfolio.jpg'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -17,7 +15,6 @@ const fadeUp = {
 export default function Hero() {
   return (
     <section id="top" className="relative min-h-screen flex flex-col md:flex-row items-center overflow-hidden">
-
       {/* Profile Image - mobile: normal flow on top, desktop: absolute on right */}
       <div className="relative w-full flex items-center justify-center pt-28 pb-6 md:pt-0 md:pb-0 md:absolute md:right-0 md:top-0 md:w-[45%] md:h-full">
         <motion.div
@@ -26,23 +23,32 @@ export default function Hero() {
           transition={{ duration: 1 }}
           className="relative"
         >
-          {/* Golden Ring */}
-          <div className="absolute inset-0 rounded-full border-2 border-gold scale-110"></div>
+          {/* Rotating gradient ring */}
+          <div
+            className="absolute -inset-3 rounded-full opacity-80 animate-[spin_9s_linear_infinite]"
+            style={{ background: 'conic-gradient(from 0deg, #5B3DF5, #E8DEFF, #5B3DF5)' }}
+          />
+          <div className="absolute -inset-3 rounded-full bg-ink" style={{ margin: '3px' }} />
 
-          {/* Golden Glow */}
-          <div className="absolute inset-0 rounded-full bg-yellow-500/10 blur-3xl scale-125"></div>
+          {/* Glow */}
+          <div className="absolute inset-0 rounded-full bg-grad-radial-indigo blur-3xl scale-150" />
 
-          {/* Profile Image - chota size mobile pe */}
+          {/* Profile Image */}
           <img
             src={profileImg}
             alt="Javeria Sajid"
-            className="relative w-40 h-40 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-full object-cover border-4 border-gold shadow-[0_0_40px_rgba(201,162,75,0.35)]"
+            className="relative w-40 h-40 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-full object-cover border-4 border-panel shadow-glowLg"
           />
 
           {/* Badge */}
-          <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-[#111] border border-gold px-4 py-1.5 rounded-full text-[10px] md:text-xs text-gold font-mono whitespace-nowrap">
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.8, duration: 0.6 }}
+            className="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-indigo to-indigoBright border border-indigoBright/60 px-4 py-1.5 rounded-full text-[10px] md:text-xs text-ivory font-mono whitespace-nowrap shadow-glow"
+          >
             React Developer
-          </div>
+          </motion.div>
         </motion.div>
       </div>
 
@@ -63,11 +69,11 @@ export default function Hero() {
           initial="hidden"
           animate="show"
           custom={1}
-          className="font-display text-[13vw] leading-[0.95] md:text-7xl lg:text-8xl text-ivory max-w-3xl"
+          className="font-display font-semibold text-[13vw] leading-[0.95] md:text-7xl lg:text-8xl text-ivory max-w-3xl"
         >
           Javeria
           <br />
-          <span className="italic text-gold">Sajid</span>
+          <span className="text-gradient">Sajid</span>
         </motion.h1>
 
         <motion.div
@@ -77,7 +83,7 @@ export default function Hero() {
           custom={2}
           className="mt-8 max-w-lg"
         >
-          <p className="text-lg md:text-xl text-ivory/90 font-body">
+          <p className="text-lg md:text-xl text-ivory/90 font-body font-medium">
             {profile.title}
           </p>
           <p className="mt-4 text-sm md:text-base text-muted leading-relaxed">
@@ -90,15 +96,26 @@ export default function Hero() {
           initial="hidden"
           animate="show"
           custom={3}
-          className="mt-10 flex flex-wrap items-center gap-5"
+          className="mt-10 flex flex-wrap items-center gap-4"
         >
           <a
             href="#projects"
-            className="group inline-flex items-center gap-3 border border-gold px-7 py-3 font-mono text-xs uppercase tracking-widest2 text-gold hover:bg-gold hover:text-ink transition-colors duration-400"
+            className="group relative inline-flex items-center gap-3 rounded-full px-7 py-3 font-mono text-xs uppercase tracking-widest2 text-ink bg-gradient-to-r from-lilac via-lilacSoft to-indigoBright bg-[length:200%_auto] hover:bg-right transition-[background-position] duration-500 shadow-glow"
           >
             View the work
             <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
           </a>
+
+          <a
+            href={profile.github}
+            target="_blank"
+            rel="noreferrer"
+            className="group inline-flex items-center gap-2 rounded-full border border-indigoBright/50 px-6 py-3 font-mono text-xs uppercase tracking-widest2 text-lilac hover:border-lilac hover:text-white hover:shadow-glow transition-all duration-300"
+          >
+            <SiGithub className="text-base" />
+            GitHub
+          </a>
+
           <a
             href="#contact"
             className="font-mono text-xs uppercase tracking-widest2 text-muted hover:text-ivory transition-colors duration-300"
@@ -115,8 +132,13 @@ export default function Hero() {
         className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-10"
       >
         <span className="font-mono text-[10px] uppercase tracking-widest2 text-muted">Scroll</span>
-        <span className="w-px h-10 bg-gradient-to-b from-gold to-transparent" />
+        <motion.span
+          animate={{ y: [0, 10, 0] }}
+          transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+          className="w-px h-10 bg-gradient-to-b from-lilac to-transparent"
+        />
       </motion.div>
     </section>
   )
 }
+

@@ -7,21 +7,25 @@ import Hackathons from './components/Hackathons.jsx'
 import Education from './components/Education.jsx'
 import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
+import AuroraBackground from './components/AuroraBackground.jsx'
 
 export default function App() {
   return (
     <div className="relative">
-      <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Hackathons />
-        <Education />
-        <Contact />
-      </main>
-      <Footer />
+      <AuroraBackground />
+      <div className="relative z-10">
+        <Navbar />
+        <main>
+          <Hero />
+          <About />
+          <Skills />
+          <Projects />
+          <Hackathons />
+          <Education />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
     </div>
   )
 }

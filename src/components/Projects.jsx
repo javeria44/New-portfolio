@@ -5,6 +5,7 @@ import { projects } from '../data/content.js'
 function ProjectCard({ project, index }) {
   const ref = useRef(null)
   const [style, setStyle] = useState({})
+  const [glow, setGlow] = useState({ x: '50%', y: '50%' })
 
   const handleMove = (e) => {
     const rect = ref.current.getBoundingClientRect()
@@ -13,6 +14,7 @@ function ProjectCard({ project, index }) {
     setStyle({
       transform: `perspective(1000px) rotateX(${y * -6}deg) rotateY(${x * 8}deg)`,
     })
+    setGlow({ x: `${((e.clientX - rect.left) / rect.width) * 100}%`, y: `${((e.clientY - rect.top) / rect.height) * 100}%` })
   }
   const reset = () => setStyle({ transform: 'perspective(1000px) rotateX(0) rotateY(0)' })
 
@@ -26,11 +28,18 @@ function ProjectCard({ project, index }) {
       onMouseMove={handleMove}
       onMouseLeave={reset}
       style={style}
-      className="tilt-card group relative bg-panel border border-hairline p-8 md:p-12"
+      className="tilt-card group relative overflow-hidden rounded-2xl bg-panel border border-hairline p-8 md:p-12 hover:border-indigoBright/50 transition-colors duration-300"
     >
-      <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
+      <div
+        className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        style={{
+          background: `radial-gradient(500px circle at ${glow.x} ${glow.y}, rgba(91,61,245,0.15), transparent 60%)`,
+        }}
+      />
+
+      <div className="relative flex flex-col md:flex-row md:items-start md:justify-between gap-6">
         <div className="max-w-xl">
-          <p className="font-mono text-[10px] uppercase tracking-widest2 text-gold mb-3">
+          <p className="font-mono text-[10px] uppercase tracking-widest2 text-lilacSoft mb-3">
             Featured build
           </p>
           <h3 className="font-display text-2xl md:text-3xl text-ivory mb-4">
@@ -41,7 +50,7 @@ function ProjectCard({ project, index }) {
           <ul className="space-y-3 mb-8">
             {project.points.map((p) => (
               <li key={p} className="flex gap-3 text-sm text-ivory/85">
-                <span className="text-gold mt-1">—</span>
+                <span className="text-lilac mt-1">—</span>
                 <span>{p}</span>
               </li>
             ))}
@@ -51,7 +60,7 @@ function ProjectCard({ project, index }) {
             {project.stack.map((s) => (
               <span
                 key={s}
-                className="font-mono text-[10px] uppercase tracking-wider text-muted border border-hairline px-2.5 py-1"
+                className="font-mono text-[10px] uppercase tracking-wider text-muted border border-hairline rounded-full px-2.5 py-1"
               >
                 {s}
               </span>
@@ -62,13 +71,13 @@ function ProjectCard({ project, index }) {
             href={project.link}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest2 text-gold border-b border-gold pb-1 hover:text-goldBright hover:border-goldBright transition-colors"
+            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest2 text-lilac border-b border-lilac pb-1 hover:text-white hover:border-white transition-colors"
           >
             {project.linkLabel} <span>↗</span>
           </a>
         </div>
 
-        <div className="hidden md:flex items-center justify-center w-40 h-40 shrink-0 border border-gold/40 rounded-full text-gold font-display italic text-lg">
+        <div className="hidden md:flex items-center justify-center w-40 h-40 shrink-0 rounded-full border border-indigoBright/40 bg-grad-radial-indigo text-lilac font-display italic text-lg">
           01
         </div>
       </div>
@@ -91,7 +100,7 @@ export default function Projects() {
               transition={{ duration: 0.8 }}
               className="font-display text-3xl md:text-5xl text-ivory max-w-2xl mb-14"
             >
-              Selected work.
+              Selected <span className="text-gradient">work</span>.
             </motion.h2>
 
             <div className="space-y-8">

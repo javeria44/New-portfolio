@@ -24,11 +24,11 @@ export default function Education() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8, delay: 0.1 }}
-                className="border-l-2 border-gold pl-6"
+                className="border-l-2 border-indigoBright pl-6"
               >
                 <h3 className="font-display text-xl text-ivory">{education.degree}</h3>
                 <p className="text-muted italic mt-1">{education.school}</p>
-                <p className="font-mono text-[11px] uppercase tracking-widest2 text-gold mt-3">
+                <p className="font-mono text-[11px] uppercase tracking-widest2 text-lilac mt-3">
                   {education.expected}
                 </p>
               </motion.div>

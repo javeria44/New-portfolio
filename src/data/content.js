@@ -35,6 +35,24 @@ export const skillGroups = [
   },
 ]
 
+// Flat skill list used by the circular, flip-on-click skill cards.
+export const skills = [
+  { name: 'React.js', icon: 'react', category: 'Frontend', level: 'Advanced', note: 'Component-driven UIs, hooks, and state-driven interfaces.' },
+  { name: 'JavaScript', icon: 'js', category: 'Frontend', level: 'Advanced', note: 'ES6+, DOM, async logic, and clean everyday problem solving.' },
+  { name: 'HTML', icon: 'html', category: 'Frontend', level: 'Advanced', note: 'Semantic, accessible markup as the base of every build.' },
+  { name: 'CSS', icon: 'css', category: 'Frontend', level: 'Advanced', note: 'Layout systems, responsive design, and motion-ready styling.' },
+  { name: 'Tailwind CSS', icon: 'tailwind', category: 'Frontend', level: 'Advanced', note: 'Utility-first styling for fast, consistent, scalable UI.' },
+  { name: 'Node.js', icon: 'node', category: 'Backend', level: 'Intermediate', note: 'Server-side JavaScript for APIs and app logic.' },
+  { name: 'Express', icon: 'express', category: 'Backend', level: 'Intermediate', note: 'Lightweight routing and REST API basics.' },
+  { name: 'MongoDB', icon: 'mongodb', category: 'Backend', level: 'Intermediate', note: 'Document-based data storage for full-stack projects.' },
+  { name: 'Python', icon: 'python', category: 'Programming', level: 'Intermediate', note: 'Core logic, scripting, and a growing AI/ML focus.' },
+  { name: 'DSA', icon: 'dsa', category: 'Programming', level: 'Intermediate', note: 'Data structures & algorithms for efficient problem solving.' },
+  { name: 'Git & GitHub', icon: 'github', category: 'Tools', level: 'Advanced', note: 'Version control, collaboration, and clean commit history.' },
+  { name: 'REST APIs', icon: 'api', category: 'Tools', level: 'Intermediate', note: 'Consuming and structuring API-driven data flows.' },
+  { name: 'VS Code', icon: 'vscode', category: 'Tools', level: 'Advanced', note: 'Daily driver editor, tuned for a fast dev workflow.' },
+//   { name: 'Machine Learning', icon: 'ml', category: 'Emerging', level: 'Learning', note: 'Python-based ML fundamentals — an active area of growth.' },//
+ ]
+
 export const projects = [
   {
     title: 'App for Interview Prep',
